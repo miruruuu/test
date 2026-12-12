@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Run &amp; Bun 綜合工具箱 (Calc + Locations)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, html { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #181818; color: #e0e0e0; }
+    
+    header {
+      height: 40px;
+      background: #222;
+      border-bottom: 1px solid #383838;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 8px;
+    }
+    .brand { font-weight: 700; font-size: 13px; color: #9cdcfe; margin-right: 10px; letter-spacing: 0.5px; }
+    
+    button {
+      background: #2d2d2d;
+      color: #ccc;
+      border: 1px solid #444;
+      padding: 4px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.15s;
+    }
+    button:hover { background: #3c3c3c; color: #fff; }
+    button.active { background: #0e639c; border-color: #1177bb; color: #fff; font-weight: 600; }
+
+    /* 主內容區 */
+    main {
+      height: calc(100vh - 40px);
+      display: flex;
+      width: 100%;
+    }
+    iframe {
+      border: none;
+      height: 100%;
+      width: 100%;
+      display: none;
+    }
+    iframe.active { display: block; }
+    
+    /* 雙開並排模式：左側 38% 查地點，右側 62% 算傷害 */
+    main.split-mode iframe { display: block; }
+    main.split-mode #frame-dex { width: 38%; border-right: 2px solid #383838; }
+    main.split-mode #frame-calc { width: 62%; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="brand">R&amp;B TOOLBOX</span>
+    <button id="btn-split" class="active" onclick="setMode('split')">並排雙開 (地點 + 計算機)</button>
+    <button id="btn-calc" onclick="setMode('calc')">僅顯示 Calc 計算機</button>
+    <button id="btn-dex" onclick="setMode('dex')">僅顯示 Locations 圖鑑</button>
+  </header>
+
+  <main id="container" class="split-mode">
+    <iframe id="frame-dex" src="./dex/index.html"></iframe>
+    <iframe id="frame-calc" src="./calc/index.html"></iframe>
+  </main>
+
+  <script>
+    function setMode(mode) {
+      const container = document.getElementById('container');
+      const frameDex = document.getElementById('frame-dex');
+      const frameCalc = document.getElementById('frame-calc');
+
+      document.querySelectorAll('header button').forEach(b => b.classList.remove('active'));
+      container.classList.remove('split-mode');
+      frameDex.classList.remove('active');
+      frameCalc.classList.remove('active');
+
+      if (mode === 'split') {
+        document.getElementById('btn-split').classList.add('active');
+        container.classList.add('split-mode');
+      } else if (mode === 'calc') {
+        document.getElementById('btn-calc').classList.add('active');
+        frameCalc.classList.add('active');
+      } else if (mode === 'dex') {
+        document.getElementById('btn-dex').classList.add('active');
+        frameDex.classList.add('active');
+      }
+    }
+  </script>
+
+</body>
+</html>

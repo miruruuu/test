@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8" />
 	<title>Pok&eacute;dex &amp; Locations</title>
@@ -10,13 +10,17 @@
 	<meta name="viewport" content="width=device-width,initial-scale=1">
 	<link rel="stylesheet" href="https://play.pokemonshowdown.com/style/utilichart.css?b359" />
 	<link rel="stylesheet" href="theme/pokedex.css?b359" />
-	<style>
-		/* 隱藏原本頂部多餘的外部導航列，讓版面更乾淨 */
-		.pfx-topbar { display: none !important; }
-		.pfx-panel { top: 0 !important; }
-	</style>
 </head>
 <body>
+	<div class="pfx-topbar">
+		<div class="header">
+			<ul class="nav">
+				<li><a class="button nav-first cur" href="/test/dex/index.html">Pok&eacute;dex</a></li>
+				<li><a class="button nav-last" href="/test/calc/index.html">Calc</a></li>
+			</ul>
+			<div style="clear:both"></div>
+		</div>
+	</div>
 	<div class="pfx-panel"><div class="pfx-body">
 		<noscript><p><strong>Requires JavaScript!</strong></p></noscript>
 		<p>Loading...</p>
@@ -47,9 +51,8 @@
 	<script src="js/pokedex-search.js?b359"></script>
 	<script src="js/router.js?b359"></script>
 	<script>
-		// 若初始路徑在根目錄，自動導向 locations 分頁
-		if (!window.location.hash && window.location.pathname.endsWith('/dex/')) {
-			history.replaceState(null, '', 'locations/');
+		if (!window.location.hash && (window.location.pathname.endsWith('/dex/') || window.location.pathname.endsWith('/dex/index.html'))) {
+			history.replaceState(null, '', '/test/dex/locations/');
 		}
 	</script>
 </body>

@@ -10,6 +10,105 @@
 	<meta name="viewport" content="width=device-width,initial-scale=1">
 	<link rel="stylesheet" href="https://play.pokemonshowdown.com/style/utilichart.css?b359" />
 	<link rel="stylesheet" href="theme/pokedex.css?b359" />
+	<style>
+		/* 1. 統一頂部導航列：強制全寬置中對齊 */
+		.pfx-topbar {
+			background: #252526 !important;
+			border-bottom: 1px solid #3c3c3c !important;
+			height: 44px !important;
+			display: flex !important;
+			justify-content: center !important;
+			align-items: center !important;
+			padding: 0 !important;
+			box-shadow: none !important;
+		}
+		.pfx-topbar .header {
+			width: auto !important;
+			max-width: none !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			display: flex !important;
+			justify-content: center !important;
+		}
+		.pfx-topbar ul.nav {
+			float: none !important;
+			display: flex !important;
+			margin: 0 !important;
+			padding: 0 !important;
+		}
+		.pfx-topbar ul.nav li a.button {
+			background: #2d2d2d !important;
+			color: #cccccc !important;
+			border: 1px solid #454545 !important;
+			text-shadow: none !important;
+			box-shadow: none !important;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+			font-size: 13px !important;
+			font-weight: 600 !important;
+			padding: 5px 16px !important;
+			height: auto !important;
+			line-height: 1.4 !important;
+		}
+		.pfx-topbar ul.nav li a.button:hover {
+			background: #3a3a3a !important;
+			color: #ffffff !important;
+		}
+		.pfx-topbar ul.nav li a.button.cur {
+			background: #0e639c !important;
+			border-color: #1177bb !important;
+			color: #ffffff !important;
+		}
+
+		/* 2. 統一深色主題：讓 Dex 配色與 Calc 完全一致 */
+		html, body, .pfx-panel, .pfx-body {
+			background: #1e1e1e !important;
+			color: #e0e0e0 !important;
+		}
+		h1, h2, h3, .pfx-body h1 {
+			color: #f0f0f0 !important;
+			text-shadow: none !important;
+		}
+		/* 搜尋框與分頁標籤 */
+		.searchbox, input.textbox {
+			background: #2d2d2d !important;
+			color: #ffffff !important;
+			border: 1px solid #454545 !important;
+			box-shadow: none !important;
+		}
+		.tabbar a.button, button {
+			background: #2d2d2d !important;
+			color: #cccccc !important;
+			border: 1px solid #454545 !important;
+			text-shadow: none !important;
+			box-shadow: none !important;
+		}
+		.tabbar a.button.cur {
+			background: #0e639c !important;
+			border-color: #1177bb !important;
+			color: #ffffff !important;
+		}
+		.tabbar::after {
+			border-bottom-color: #3c3c3c !important;
+		}
+		/* 列表與資料列 */
+		.utilichart li.result a {
+			background: #252526 !important;
+			color: #e0e0e0 !important;
+			border-bottom: 1px solid #333333 !important;
+		}
+		.utilichart li.result a:hover, .utilichart li.result a.cur {
+			background: #2a2d2e !important;
+		}
+		.utilichart h3, .dexentry h3 {
+			background: #2d2d2d !important;
+			color: #9cdcfe !important;
+			border-color: #3c3c3c !important;
+			text-shadow: none !important;
+		}
+		.col {
+			color: #cccccc !important;
+		}
+	</style>
 </head>
 <body>
 	<div class="pfx-topbar">
@@ -18,7 +117,6 @@
 				<li><a class="button nav-first cur" href="/test/dex/index.html">Pok&eacute;dex</a></li>
 				<li><a class="button nav-last" href="/test/calc/index.html">Calc</a></li>
 			</ul>
-			<div style="clear:both"></div>
 		</div>
 	</div>
 	<div class="pfx-panel"><div class="pfx-body">
